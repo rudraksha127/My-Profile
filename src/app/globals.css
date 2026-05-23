@@ -1,0 +1,392 @@
+/* ===== ORBITRON FONT (Power Rangers style) ===== */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #ededed;
+  --grid-offset-x: 0px;
+  --grid-offset-y: 0px;
+  --section-color: rgba(220, 38, 38, 0.06);
+  --cursor-x: 0px;
+  --cursor-y: 0px;
+  
+  /* Ranger Colors */
+  --ranger-red: #dc2626;
+  --ranger-blue: #2563eb;
+  --ranger-yellow: #ca8a04;
+  --ranger-green: #16a34a;
+  --ranger-pink: #db2777;
+  --ranger-purple: #7c3aed;
+  --ranger-black: #1a1a2e;
+  --ranger-white: #f8f8f8;
+  
+  /* Glow effects */
+  --glow-red: 0 0 40px rgba(220, 38, 38, 0.6), 0 0 80px rgba(220, 38, 38, 0.3);
+  --glow-blue: 0 0 40px rgba(37, 99, 235, 0.6), 0 0 80px rgba(37, 99, 235, 0.3);
+  --glow-gold: 0 0 40px rgba(202, 138, 4, 0.6), 0 0 80px rgba(202, 138, 4, 0.3);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-orbitron: 'Orbitron', sans-serif;
+}
+
+/* ===== CUSTOM SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #dc2626, #7c3aed, #2563eb);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff4500, #9333ea, #3b82f6);
+}
+
+/* ===== BODY ===== */
+body {
+  background: #000000;
+  color: var(--foreground);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ===== ATMOSPHERE LAYER 1: Gradient Mesh ===== */
+.gradient-mesh {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 20% 10%,
+      rgba(220, 38, 38, 0.15) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse 60% 80% at 80% 90%,
+      rgba(124, 58, 237, 0.12) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse 40% 40% at 50% 50%,
+      rgba(37, 99, 235, 0.08) 0%,
+      transparent 60%
+    ),
+    #000000;
+}
+
+/* ===== ATMOSPHERE LAYER 2: Moving Morphin Grid ===== */
+.morphin-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    linear-gradient(var(--section-color, rgba(220, 38, 38, 0.06)) 1px, transparent 1px),
+    linear-gradient(90deg, var(--section-color, rgba(220, 38, 38, 0.06)) 1px, transparent 1px);
+  background-size: 60px 60px;
+  background-position: var(--grid-offset-x, 0px) var(--grid-offset-y, 0px);
+  transition: background-color 0.8s ease;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 70%);
+}
+
+/* ===== ATMOSPHERE LAYER 3: Film Grain via SVG ===== */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+}
+
+/* ===== PRELOADER ===== */
+.preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+/* ===== KEYFRAMES ===== */
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes morphinPulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes shimmer {
+  from { transform: translateX(-100%) skewX(-20deg); }
+  to { transform: translateX(200%) skewX(-20deg); }
+}
+
+@keyframes rotateBorder {
+  0% { border-image: linear-gradient(45deg, #dc2626, #2563eb, #ca8a04, #16a34a, #db2777, #7c3aed, #dc2626) 1; }
+  100% { border-image: linear-gradient(405deg, #dc2626, #2563eb, #ca8a04, #16a34a, #db2777, #7c3aed, #dc2626) 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.02); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes countUp {
+  from { width: 0%; }
+}
+
+@keyframes lightningFlicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+  25%, 75% { opacity: 0.9; }
+}
+
+@keyframes rainbowBorder {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes powerUp {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.5) saturate(2); }
+  100% { filter: brightness(1); }
+}
+
+/* ===== GLASSMORPHISM ===== */
+.glass-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-top: 1px solid rgba(255,255,255,0.15);
+  border-left: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(220, 38, 38, 0.3);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(220, 38, 38, 0.2), 0 0 40px rgba(220, 38, 38, 0.08);
+}
+
+/* ===== TEXT GRADIENTS ===== */
+.text-gradient-red {
+  background: linear-gradient(135deg, #ff4500 0%, #ff8c00 25%, #ffd700 50%, #ff8c00 75%, #ff4500 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s ease-in-out infinite;
+}
+
+.text-gradient-blue {
+  background: linear-gradient(135deg, #2563eb, #60a5fa, #93c5fd, #60a5fa, #2563eb);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s ease-in-out infinite;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #ca8a04, #eab308, #fef08a, #eab308, #ca8a04);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s ease-in-out infinite;
+}
+
+/* ===== CUSTOM CURSOR HIDE ===== */
+@media (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
+
+/* ===== SECTION SPACING ===== */
+section {
+  position: relative;
+  z-index: 10;
+}
+
+/* ===== RANGER BADGE BLINK ===== */
+.ranger-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #dc2626;
+  box-shadow: 0 0 8px rgba(220, 38, 38, 0.8);
+  animation: morphinPulse 1.5s ease-in-out infinite;
+}
+
+/* ===== MAGNETIC BUTTONS ===== */
+.magnetic-btn {
+  position: relative;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* ===== STATS BAR ===== */
+.stats-bar {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #dc2626, #ff8c00);
+  transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ===== TIMELINE ===== */
+.timeline-line {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+}
+
+/* ===== FORCE HIDE CURSOR ON TOUCH DEVICES ===== */
+@media (hover: none) {
+  * {
+    cursor: auto !important;
+  }
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* ===== GSAP SCROLL ANIMATIONS ===== */
+.gsap-reveal {
+  will-change: transform, opacity;
+}
+
+.gsap-char {
+  will-change: transform, opacity;
+}
+
+/* ===== MOBILE UX IMPROVEMENTS ===== */
+/* Prevent 300ms tap delay on mobile */
+button, a, .clickable {
+  touch-action: manipulation;
+}
+
+/* Improved mobile tap targets */
+@media (max-width: 768px) {
+  button, a, .clickable {
+    min-height: 44px;
+  }
+  
+  .morphin-grid {
+    background-size: 30px 30px;
+  }
+  
+  /* Reduce parallax intensity on mobile for performance */
+  .morphin-grid {
+    transition: none;
+  }
+  
+  /* Better mobile spacing */
+  section {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+  
+  /* Prevent text size adjustment on orientation change */
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  
+  /* Improve form readability on mobile */
+  input, textarea, select {
+    font-size: 16px !important; /* Prevents iOS zoom on focus */
+  }
+  
+  /* Better glass card edges on mobile */
+  .glass-card {
+    border-left: 1px solid rgba(255,255,255,0.08);
+  }
+}
+
+/* Landscape phone optimization */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-section {
+    min-height: auto;
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+  }
+  
+  #hero h1 span {
+    font-size: clamp(2rem, 8vw, 4rem) !important;
+  }
+}
+
+/* Tablet improvements */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .morphin-grid {
+    background-size: 40px 40px;
+  }
+}
+
+/* Selection color */
+::selection {
+  background: rgba(220, 38, 38, 0.4);
+  color: #fff;
+}
+
+/* Smooth scroll (works in modern browsers) */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
